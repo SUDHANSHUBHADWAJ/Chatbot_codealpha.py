@@ -8,12 +8,10 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 import numpy as np
 
-# Download necessary NLTK data
 nltk.download('punkt')
 nltk.download('stopwords')
 nltk.download('wordnet')
 
-# Preprocessing functions
 lemmatizer = WordNetLemmatizer()
 stop_words = set(stopwords.words('english'))
 
@@ -22,7 +20,6 @@ def preprocess(text):
     filtered_tokens = [lemmatizer.lemmatize(word) for word in tokens if word.isalpha() and word not in stop_words]
     return " ".join(filtered_tokens)
 
-# Sample FAQs
 faq_data = {
     "What is AI?": "Artificial Intelligence is the simulation of human intelligence in machines.",
     "What is machine learning?": "Machine learning is a subset of AI that allows systems to learn from data.",
@@ -39,14 +36,11 @@ faq_data = {
 questions = list(faq_data.keys())
 answers = list(faq_data.values())
 
-# Preprocess questions
 preprocessed_questions = [preprocess(q) for q in questions]
 
-# Vectorize FAQs
 vectorizer = TfidfVectorizer()
 question_vectors = vectorizer.fit_transform(preprocessed_questions)
 
-# Chatbot response function
 def get_bot_response(user_input):
     user_input_processed = preprocess(user_input)
     user_vector = vectorizer.transform([user_input_processed])
@@ -58,18 +52,15 @@ def get_bot_response(user_input):
     else:
         return "I'm sorry, I couldn't find a matching answer in our FAQ database. Please rephrase or contact support."
 
-# GUI setup
 window = tk.Tk()
 window.title("AI FAQ Chatbot")
 window.geometry("550x600")
 window.configure(bg="#f5f5f5")
 
-# Chat display area
 chat_display = scrolledtext.ScrolledText(window, wrap=tk.WORD, width=60, height=25, font=("Arial", 11))
 chat_display.pack(padx=10, pady=10)
 chat_display.config(state=tk.DISABLED)
 
-# Display messages
 def display_message(sender, message):
     chat_display.config(state=tk.NORMAL)
     timestamp = datetime.now().strftime("[%H:%M:%S]")
@@ -77,7 +68,6 @@ def display_message(sender, message):
     chat_display.config(state=tk.DISABLED)
     chat_display.see(tk.END)
 
-# Handle send button
 def send_message():
     user_msg = user_input.get()
     if user_msg.strip() == "":
@@ -87,19 +77,16 @@ def send_message():
     display_message("Bot", bot_response)
     user_input.delete(0, tk.END)
 
-# Handle quick question button click
 def send_quick_question(q):
     user_input.delete(0, tk.END)
     user_input.insert(0, q)
     send_message()
 
-# Clear chat
 def clear_chat():
     chat_display.config(state=tk.NORMAL)
     chat_display.delete(1.0, tk.END)
     chat_display.config(state=tk.DISABLED)
 
-# Quick question buttons
 quick_frame = tk.Frame(window, bg="#f5f5f5")
 quick_frame.pack(pady=5)
 
@@ -118,7 +105,6 @@ for q in quick_questions:
         bg="#e0e0e0", font=("Arial", 9), relief=tk.RAISED, wraplength=120
     ).pack(side=tk.LEFT, padx=4, pady=5)
 
-# Input frame
 input_frame = tk.Frame(window, bg="#f5f5f5")
 input_frame.pack(pady=10)
 
@@ -131,5 +117,4 @@ send_button.pack(side=tk.LEFT)
 clear_button = tk.Button(input_frame, text="Clear", command=clear_chat, bg="#FF7F7F", fg="white", font=("Arial", 10, "bold"))
 clear_button.pack(side=tk.LEFT, padx=5)
 
-# Run the GUI loop
 window.mainloop()
