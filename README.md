@@ -214,13 +214,3 @@ Lower the similarity threshold in `get_bot_response()` from `0.1` to `0.05`.
 
 ---
 
-## License
-
-MIT License — free to use, modify, and distribute.
-
----
-
-## Author
-
-Built with Python, NLTK, and scikit-learn.  
-Themed and designed as **Nexus Bot**.
